@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekend Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="enhanced">
+  <header class="top"><a class="brand" href="./"><span class="mark">✳</span> Weekend Atlas</a><span class="edition">FIELD GUIDE / 01</span></header>
+  <main>
+    <section class="hero">
+      <div class="intro"><p class="eyebrow">THE WEEKEND COLLECTION</p><h1>Find your<br>next escape.</h1><p>Three quiet places for a few days away. Explore the collection and save a favorite for later.</p><a class="primary" href="#collection">Explore the collection <span>↘</span></a></div>
+      <div class="hero-art"><img src="art/alpine.svg" alt="Illustrated mountains surrounding an alpine lake"><span class="caption">FIG. 01 / ALPINE LAKE</span></div>
+    </section>
+    <section id="collection" class="collection">
+      <div class="section-head"><div><p class="eyebrow">THE DIRECTORY</p><h2>Places to go</h2></div><div id="filters"></div></div>
+      <div id="cards" class="cards"></div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+  </main>
+  <footer>Weekend Atlas <span> / </span> An illustrated travel guide</footer>
+  <dialog id="details"><div class="dialog-body"><button class="close" aria-label="Close details">×</button><div id="detail-content"></div></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
