@@ -13,6 +13,24 @@ const filters = document.querySelector('#filters');
 const cards = document.querySelector('#cards');
 const dialog = document.querySelector('#details');
 const status = document.querySelector('#status');
+let featured = 0;
+const featureTabs = document.querySelector('#feature-tabs');
+featureTabs.innerHTML = places.map((p,i)=>'<button aria-pressed="'+(i===0)+'">0'+(i+1)+' · '+p.name+'</button>').join('');
+function showFeature(index){
+  featured=(index+places.length)%places.length;
+  const place=places[featured];
+  const image=document.querySelector('#feature-image');
+  image.src='art/'+place.art+'.svg';
+  document.querySelector('#feature-title').textContent=place.name;
+  document.querySelector('#feature-text').textContent=place.text;
+  featureTabs.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',i===featured));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    image.animate([{opacity:.5,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'});
+  }
+}
+featureTabs.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>showFeature(i));
+document.querySelector('#prev').onclick=()=>showFeature(featured-1);
+document.querySelector('#next').onclick=()=>showFeature(featured+1);
 function renderFilters(){
   if(enhanced){
     filters.className='pills';
